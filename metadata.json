@@ -11,6 +11,11 @@
     {
       "name": "puppetlabs-stdlib",
       "version_requirement": ">= 1.0.0"
+    },
+    {
+      "name": "maestrodev-wget",
+      "version_requirement": "1.7.3"
+
     }
   ],
   "data_provider": null
