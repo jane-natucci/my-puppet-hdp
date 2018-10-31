@@ -1,5 +1,6 @@
 $curl = '/usr/bin/curl -H "X-Requested-By: ambari" -u admin:admin'
-$api_url = 'http://localhost:8080/api/v1/'
+$api_port = '8888'
+$api_url = 'http://localhost:${api_port}/api/v1/'
 $cluster_name = '0001'
 
 class hdp::server {
@@ -16,6 +17,10 @@ class hdp::server {
   } -> exec { "setup ambari to use postgresql":
     command => 'ambari-server setup --jdbc-db=postgres --jdbc-driver=/root/postgresql.jar',
     path    => "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin"
+  } -> exec { "change default ambari port":
+    command => 'echo client.api.port=${api_port} >> /etc/ambari-server/conf/ambari.properties',
+    path    => "/usr/bin",
+    unless  => "grep client.api.port /etc/ambari-server/conf/ambari.properties"
   } -> service { "ambari-server.service":
     ensure => "running",
   }
