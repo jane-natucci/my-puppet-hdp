@@ -6,8 +6,8 @@ class hdp::server {
   $hostname = 'dns.example.com'
 
   package { "ambari-server":
-    ensure          => present
-    install_options => ['--nogpgcheck'],
+    ensure          => present,
+    install_options => ['--nogpgcheck']
   } -> exec { "setup ambari server":
     command => "ambari-server setup -s",
     path    => "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin",
@@ -32,10 +32,9 @@ class hdp::server {
     path    => '/usr/bin',
     unless  => '[ -d /root/ssl ]'
   } -> exec { "enable ssl":
-    command => "ambari-server setup-security --security-option=setup-https --api-ssl=true --api-ssl-port=${api_port} --import-cert-path=/root/ssl/${hostname}.crt --import-key-path=/root/ssl/${hostname}.key --pem-password="""
+    command => "ambari-server setup-security --security-option=setup-https --api-ssl=true --api-ssl-port=${api_port} --import-cert-path=/root/ssl/${hostname}.crt --import-key-path=/root/ssl/${hostname}.key --pem-password=''",
     path    => '/usr/bin',
     unless  => "[ ss -nltp | grep -i ${api_port} ]"
-  }
   } -> service { "ambari-server.service":
     ensure => "running",
   }
