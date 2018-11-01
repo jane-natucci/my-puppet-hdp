@@ -5,7 +5,9 @@ class hdp::server {
   $cluster_name = '0001'
   $hostname = 'dns.example.com'
 
-  package { "ambari-server":
+  file{'/etc/python/cert-verification.cfg':                                                                                                                                  
+    content => "[https]\nverify=disable"                                                                                                                                     
+  } -> package { "ambari-server":
     ensure          => present,
     install_options => ['--nogpgcheck']
   } -> exec { "setup ambari server":
