@@ -17,7 +17,8 @@ class hdp::server {
     destination => "/root/postgresql.jar"
   } -> exec { "setup ambari to use postgresql":
     command => 'ambari-server setup --jdbc-db=postgres --jdbc-driver=/root/postgresql.jar',
-    path    => "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin"
+    path    => "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin",
+    unless  => 'grep -irl postgresql.jar /etc/ambari-server/conf/ambari.properties'
   } -> exec { "change default ambari port":
     command => "echo client.api.port=${api_port} >> /etc/ambari-server/conf/ambari.properties",
     path    => "/usr/bin",
