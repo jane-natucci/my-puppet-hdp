@@ -1,7 +1,7 @@
 class hdp::server {
   $curl = '/usr/bin/curl -H "X-Requested-By: ambari" -u admin:admin'
   $api_port = '8888'
-  $api_url = "http://localhost:${api_port}/api/v1/"
+  $api_url = "https://localhost:${api_port}/api/v1/"
   $cluster_name = '0001'
   $hostname = 'dns.example.com'
 
