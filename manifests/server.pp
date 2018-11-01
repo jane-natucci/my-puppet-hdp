@@ -33,7 +33,7 @@ class hdp::server {
     unless  => '[ -d /root/ssl ]'
   } -> exec { "enable ssl":
     command => "ambari-server setup-security --security-option=setup-https --api-ssl=true --api-ssl-port=${api_port} --import-cert-path=/root/ssl/${hostname}.crt --import-key-path=/root/ssl/${hostname}.key --pem-password=''",
-    path    => '/usr/bin',
+    path    => '/usr/bin:/usr/sbin',
     unless  => "[ ss -nltp | grep -i ${api_port} ]"
   } -> service { "ambari-server.service":
     ensure => "running",
