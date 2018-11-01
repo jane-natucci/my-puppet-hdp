@@ -3,16 +3,17 @@ class hdp::server {
   $api_port = '8888'
   $api_url = "http://localhost:${api_port}/api/v1/"
   $cluster_name = '0001'
+  $hostname = 'dns.example.com'
 
   package { "ambari-server":
-    install_options => ['--nogpgcheck'],
     ensure          => present
+    install_options => ['--nogpgcheck'],
   } -> exec { "setup ambari server":
     command => "ambari-server setup -s",
     path    => "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin",
     onlyif  => "[ ! -d /usr/jdk64/ ]"
   } -> wget::fetch { "download postgresql jdbc driver":
-    source => "https://jdbc.postgresql.org/download/postgresql-42.2.1.jar",
+    source      => "https://jdbc.postgresql.org/download/postgresql-42.2.1.jar",
     destination => "/root/postgresql.jar"
   } -> exec { "setup ambari to use postgresql":
     command => 'ambari-server setup --jdbc-db=postgres --jdbc-driver=/root/postgresql.jar',
@@ -21,6 +22,19 @@ class hdp::server {
     command => "echo client.api.port=${api_port} >> /etc/ambari-server/conf/ambari.properties",
     path    => "/usr/bin",
     unless  => "grep client.api.port /etc/ambari-server/conf/ambari.properties"
+  } -> exec { "generate ambari ssl answers":
+    command => 'echo -e "DE\nBerlin\nBerlin\nProkhorenko\ndns.example.com\neugen.prokhorenko@gmail.com\n\n\n" > /root/ambari_ssl_answers',
+    path    => '/usr/bin',
+    unless  => '[ -f /root/ambari_ssl_answers ]'
+  } -> exec { "generate ssl":
+    command => "mkdir /root/ssl && cd /root/ssl && openssl genrsa -out ${hostname}.key 2048 && openssl req -new -key ${hostname}.key -out ${hostname}.csr < /root/ambari_ssl_answers && openssl x509 -req -days 365 -in ${hostname}.csr -signkey ${hostname}.key -out ${hostname}.crt",
+    path    => '/usr/bin',
+    unless  => '[ -d /root/ssl ]'
+  } -> exec { "enable ssl":
+    command => "ambari-server setup-security --security-option=setup-https --api-ssl=true --api-ssl-port=${api_port} --import-cert-path=/root/ssl/${hostname}.crt --import-key-path=/root/ssl/${hostname}.key --pem-password="""
+    path    => '/usr/bin',
+    unless  => "[ ss -nltp | grep -i ${api_port} ]"
+  }
   } -> service { "ambari-server.service":
     ensure => "running",
   }
