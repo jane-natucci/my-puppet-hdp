@@ -1,5 +1,7 @@
 class hdp::default {
-  package { "vim-enhanced":
+  file{'/etc/python/cert-verification.cfg':
+    content => "[https]\nverify=disable"
+  } -> package { "vim-enhanced":
     install_options => ['--nogpgcheck'],
     ensure          => present
   } -> package { "ipa-client":
