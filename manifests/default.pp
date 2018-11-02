@@ -1,20 +1,20 @@
 class hdp::default {
-  file{'/etc/python/cert-verification.cfg':
-    content => "[https]\nverify=disable"
-  } -> package { "vim-enhanced":
+  file {'/etc/python/cert-verification.cfg':
+    content => '[https]\nverify=disable'
+  } -> package { 'vim-enhanced':
+    ensure          => present,
     install_options => ['--nogpgcheck'],
-    ensure          => present
-  } -> package { "ipa-client":
+  } -> package { 'ipa-client':
+    ensure          => present,
     install_options => ['--nogpgcheck'],
-    ensure          => present
-  } -> package { "git":
+  } -> package { 'git':
+    ensure          => present,
     install_options => ['--nogpgcheck'],
-    ensure          => present
-  } -> package { "java-1.8.0-openjdk.x86_64":
+  } -> package { 'java-1.8.0-openjdk.x86_64':
+    ensure          => present,
     install_options => ['--nogpgcheck'],
-    ensure          => present
-  } -> wget::fetch { "download ambari repo":
-    source      => "http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.5.1.0/ambari.repo",
-    destination => "/etc/yum.repos.d/ambari.repo"
+  } -> wget::fetch { 'download ambari repo':
+    source      => 'http://public-repo-1.hortonworks.com/ambari/centos7/2.x/updates/2.5.1.0/ambari.repo',
+    destination => '/etc/yum.repos.d/ambari.repo'
   }
 }
