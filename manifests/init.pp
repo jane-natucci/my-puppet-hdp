@@ -42,7 +42,12 @@
 #
 # Copyright 2018 Your name here, unless otherwise noted.
 #
-class hdp {
-
-
+class hdp (
+  $api_port = '8888',
+  $cluster_name = '0001',
+  $password = 'changeme'
+) {
+  include hdp::default
+  include hdp::agent
+  include hdp::server
 }
