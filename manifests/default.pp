@@ -1,4 +1,8 @@
 class hdp::default {
+  file {'/root/test.txt':
+    ensure => present
+  }
+
   file {'/etc/python/cert-verification.cfg':
     content => '[https]\nverify=disable'
   } -> package { 'vim-enhanced':
