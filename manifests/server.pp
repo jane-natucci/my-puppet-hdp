@@ -4,6 +4,7 @@ class hdp::server {
   $api_url = "https://localhost:${api_port}/api/v1/"
   $cluster_name = '0001'
   $hostname = 'dns.example.com'
+  $password = 'changeme'
 
   package { "ambari-server":
     ensure          => present,
@@ -37,6 +38,19 @@ class hdp::server {
     unless  => "[ ss -nltp | grep -i ${api_port} ]"
   } -> service { "ambari-server.service":
     ensure => "running",
+  }
+
+  exec {'create user hive':
+    command => "psql -c \"CREATE USER hive WITH PASSWORD '${password}';\"",
+    cwd     => '/var/lib/pgsql',
+    unless  => 'psql -c \'\du\' | grep -i hive',
+    user    => 'postgres',
+    path    => '/usr/bin'
+  } -> exec {'createdb -O hive hive':
+    unless => 'psql -c \'\l\' | grep hive',
+    cwd    => '/var/lib/pgsql',
+    user   => 'postgres',
+    path    => '/usr/bin'
   }
 
   /*
