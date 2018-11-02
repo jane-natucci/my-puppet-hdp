@@ -5,6 +5,10 @@ class hdp::agent {
   } -> exec { "set hostname of the ambari server":
     command => 'sed -i \'s/^hostname=localhost$/hostname=dns.example.com/g\' /etc/ambari-agent/conf/ambari-agent.ini',
     path    => "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin"
+  } -> exec { "[security] force_https_protocol=PROTOCOL_TLSv1_2":
+    command => 'sed -i \'s/\[security\]/\[security\]\nforce_https_protocol=PROTOCOL_TLSv1_2/\' /etc/ambari-agent/conf/ambari-agent.ini',
+    unless  => 'grep force_https_protocol /etc/ambari-agent/conf/ambari-agent.ini',
+    path    => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin'
   } -> service { "ambari-agent.service":
     ensure => "running"
   }
