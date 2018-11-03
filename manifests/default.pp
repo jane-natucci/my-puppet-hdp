@@ -1,6 +1,7 @@
 class hdp::default {
-  file {'/root/test.txt':
-    ensure => present
+  file {'/root/firewall-enabled.txt':
+    ensure  => present,
+    content => "${firewall_enabled}"
   }
 
   file {'/etc/python/cert-verification.cfg':
