@@ -1,17 +1,4 @@
 class hdp::default {
-  file {'/root/firewall-enabled.txt':
-    ensure  => present,
-    content => "${firewall_enabled}"
-  }
-  file {'/root/random.txt':
-    ensure  => present,
-    content => "${random}"
-  }
-  file {'/root/date.txt':
-    ensure  => present,
-    content => "${current_date}"
-  }
-
   file {'/etc/python/cert-verification.cfg':
     content => '[https]\nverify=disable'
   } -> package { 'vim-enhanced':
