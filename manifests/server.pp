@@ -22,7 +22,7 @@ class hdp::server {
     path    => "/usr/bin",
     unless  => "grep client.api.port /etc/ambari-server/conf/ambari.properties"
   } -> exec { "generate ambari ssl answers":
-    command => 'echo -e "DE\nBerlin\nBerlin\nProkhorenko\ndns.natucci.de\neugen.prokhorenko@gmail.com\n\n\n" > /root/ambari_ssl_answers',
+    command => 'echo -e "DE\nBerlin\nBerlin\nNatucci\ndns.natucci.de\neugen.prokhorenko@gmail.com\n\n\n" > /root/ambari_ssl_answers',
     path    => '/usr/bin',
     unless  => '[ -f /root/ambari_ssl_answers ]'
   } -> exec { "generate ssl":
