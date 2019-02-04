@@ -35,8 +35,7 @@ class hdp::server {
     unless  => "[ ss -nltp | grep -i ${api_port} ]"
   } -> service { "ambari-server.service":
     ensure => "running",
-  }
-
+  } ->
   exec {'create user hive':
     command => "psql -c \"CREATE USER hive WITH PASSWORD '${password}';\"",
     cwd     => '/var/lib/pgsql',
@@ -45,6 +44,18 @@ class hdp::server {
     path    => '/usr/bin'
   } -> exec {'createdb -O hive hive':
     unless => 'psql -c \'\l\' | grep hive',
+    cwd    => '/var/lib/pgsql',
+    user   => 'postgres',
+    path    => '/usr/bin'
+  } ->
+  exec {'create user oozie':
+    command => "psql -c \"CREATE USER oozie WITH PASSWORD '${password}';\"",
+    cwd     => '/var/lib/pgsql',
+    unless  => 'psql -c \'\du\' | grep -i oozie',
+    user    => 'postgres',
+    path    => '/usr/bin'
+  } -> exec {'createdb -O oozie oozie':
+    unless => 'psql -c \'\l\' | grep oozie',
     cwd    => '/var/lib/pgsql',
     user   => 'postgres',
     path    => '/usr/bin'
