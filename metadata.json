@@ -1,6 +1,6 @@
 {
   "name": "puppet-hdp",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "author": "Eugen Prokhorenko",
   "summary": "Installs an HDP cluster.",
   "license": "Apache-2.0",
