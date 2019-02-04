@@ -11,7 +11,5 @@ class hdp::agent {
     path    => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin'
   } -> service { "ambari-agent.service":
     ensure => "running"
-  } -> file { "/root/.ssh/":
-    ensure => directory
   }
 }
