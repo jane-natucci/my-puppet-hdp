@@ -10,6 +10,9 @@ class hdp::default {
   } -> package { 'git':
     ensure          => present,
     install_options => ['--nogpgcheck'],
+  } -> package { 'telnet':
+    ensure          => present,
+    install_options => ['--nogpgcheck'],
   } -> package { 'java-1.8.0-openjdk.x86_64':
     ensure          => present,
     install_options => ['--nogpgcheck'],
