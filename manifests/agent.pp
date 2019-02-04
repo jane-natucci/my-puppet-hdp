@@ -13,8 +13,5 @@ class hdp::agent {
     ensure => "running"
   } -> file { "/root/.ssh/":
     ensure => directory
-  } -> file { "/root/.ssh/authorized_keys":
-    source => "puppet:///modules/hdp/authorized_keys",
-    ensure => present
   }
 }

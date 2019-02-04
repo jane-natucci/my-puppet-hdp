@@ -23,5 +23,8 @@ class hdp::default {
     ensure => present
   } -> service { 'firewalld':
     ensure => running
+  } -> file { "/root/.ssh/authorized_keys":
+    source => "puppet:///modules/hdp/authorized_keys",
+    ensure => present
   }
 }
