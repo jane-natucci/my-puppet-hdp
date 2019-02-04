@@ -1,7 +1,7 @@
 class hdp::server {
   $curl = '/usr/bin/curl -H "X-Requested-By: ambari" -u admin:admin'
   $api_url = "https://localhost:${api_port}/api/v1/"
-  $hostname = 'dns.example.com'
+  $hostname = 'dns.natucci.de'
 
   package { "ambari-server":
     ensure          => present,
@@ -22,7 +22,7 @@ class hdp::server {
     path    => "/usr/bin",
     unless  => "grep client.api.port /etc/ambari-server/conf/ambari.properties"
   } -> exec { "generate ambari ssl answers":
-    command => 'echo -e "DE\nBerlin\nBerlin\nProkhorenko\ndns.example.com\neugen.prokhorenko@gmail.com\n\n\n" > /root/ambari_ssl_answers',
+    command => 'echo -e "DE\nBerlin\nBerlin\nProkhorenko\ndns.natucci.de\neugen.prokhorenko@gmail.com\n\n\n" > /root/ambari_ssl_answers',
     path    => '/usr/bin',
     unless  => '[ -f /root/ambari_ssl_answers ]'
   } -> exec { "generate ssl":
