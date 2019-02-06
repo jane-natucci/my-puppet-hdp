@@ -27,6 +27,12 @@ class hdp::default {
     ensure => directory
   } -> file { "/root/.ssh/authorized_keys":
     source => "puppet:///modules/hdp/authorized_keys",
+    owner  => 0,
+    mode   => '0400',
+    ensure => present
+  } -> file { "/root/.vimrc":
+    source => "puppet:///modules/hdp/.vimrc",
+    owner  => 0,
     ensure => present
   }
 }
