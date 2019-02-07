@@ -3,15 +3,30 @@ node 'dns.natucci.de' {
   class {'hdp::default':} ->
   class {'hdp::server':}
 }
+
 node 'node1.natucci.de' {
   class {'hdp::default':} ->
   class {'hdp::agent':}
 }
+
 node 'node2.natucci.de' {
   class {'hdp::default':} ->
   class {'hdp::agent':}
 }
+
 node 'node3.natucci.de' {
   class {'hdp::default':} ->
   class {'hdp::agent':}
+}
+
+node 'osmaster.natucci.de' {
+  class {'hdp::default':}
+}
+
+node 'osnode1.natucci.de' {
+  class {'hdp::default':}
+}
+
+node 'ipa.natucci.de' {
+  class {'hdp::default':}
 }
