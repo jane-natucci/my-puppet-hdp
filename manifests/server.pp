@@ -1,7 +1,8 @@
 class hdp::server {
   $curl = '/usr/bin/curl -H "X-Requested-By: ambari" -u admin:admin'
   $api_url = "https://localhost:${api_port}/api/v1/"
-  $hostname = 'dns.example.com'
+  $hostname = 'dns.natucci.de'
+  $password = 'changeme'
 
   package { "ambari-server":
     ensure          => present,
@@ -22,11 +23,11 @@ class hdp::server {
     path    => "/usr/bin",
     unless  => "grep client.api.port /etc/ambari-server/conf/ambari.properties"
   } -> exec { "generate ambari ssl answers":
-    command => 'echo -e "DE\nBerlin\nBerlin\nProkhorenko\ndns.example.com\neugen.prokhorenko@gmail.com\n\n\n" > /root/ambari_ssl_answers',
+    command => 'echo -e "DE\nBerlin\nBerlin\nNatucci\ndns.natucci.de\neugen.prokhorenko@gmail.com\n\n\n" > /root/ambari_ssl_answers',
     path    => '/usr/bin',
     unless  => '[ -f /root/ambari_ssl_answers ]'
   } -> exec { "generate ssl":
-    command => "mkdir /root/ssl && cd /root/ssl && openssl genrsa -out ${hostname}.key 2048 && openssl req -new -key ${hostname}.key -out ${hostname}.csr < /root/ambari_ssl_answers && openssl x509 -req -days 365 -in ${hostname}.csr -signkey ${hostname}.key -out ${hostname}.crt",
+    command => "mkdir -p /root/ssl && cd /root/ssl && openssl genrsa -out ${hostname}.key 2048 && openssl req -new -key ${hostname}.key -out ${hostname}.csr < /root/ambari_ssl_answers && openssl x509 -req -days 365 -in ${hostname}.csr -signkey ${hostname}.key -out ${hostname}.crt",
     path    => '/usr/bin',
     unless  => '[ -d /root/ssl ]'
   } -> exec { "enable ssl":
@@ -35,8 +36,7 @@ class hdp::server {
     unless  => "[ ss -nltp | grep -i ${api_port} ]"
   } -> service { "ambari-server.service":
     ensure => "running",
-  }
-
+  } ->
   exec {'create user hive':
     command => "psql -c \"CREATE USER hive WITH PASSWORD '${password}';\"",
     cwd     => '/var/lib/pgsql',
@@ -45,6 +45,18 @@ class hdp::server {
     path    => '/usr/bin'
   } -> exec {'createdb -O hive hive':
     unless => 'psql -c \'\l\' | grep hive',
+    cwd    => '/var/lib/pgsql',
+    user   => 'postgres',
+    path    => '/usr/bin'
+  } ->
+  exec {'create user oozie':
+    command => "psql -c \"CREATE USER oozie WITH PASSWORD '${password}';\"",
+    cwd     => '/var/lib/pgsql',
+    unless  => 'psql -c \'\du\' | grep -i oozie',
+    user    => 'postgres',
+    path    => '/usr/bin'
+  } -> exec {'createdb -O oozie oozie':
+    unless => 'psql -c \'\l\' | grep oozie',
     cwd    => '/var/lib/pgsql',
     user   => 'postgres',
     path    => '/usr/bin'
