@@ -31,4 +31,4 @@ node 'ipa.natucci.de' {
   class {'hdp::default':}
 }
 
-# end
+# end !
