@@ -20,11 +20,13 @@ node 'node3.natucci.de' {
 }
 
 node 'osmaster.natucci.de' {
-  class {'hdp::default':}
+  class {'hdp::default':} ->
+  class {'openshift::default':}
 }
 
 node 'osnode1.natucci.de' {
-  class {'hdp::default':}
+  class {'hdp::default':} ->
+  class {'openshift::default':}
 }
 
 node 'ipa.natucci.de' {
