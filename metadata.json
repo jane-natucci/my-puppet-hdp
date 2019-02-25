@@ -16,6 +16,10 @@
       "name": "maestrodev-wget",
       "version_requirement": "1.7.3"
 
+    },
+    {
+      "name": "puppet-selinux",
+      "version_requirement": "1.6.1"
     }
   ],
   "data_provider": null

@@ -20,11 +20,19 @@ node 'node3.natucci.de' {
 }
 
 node 'osmaster.natucci.de' {
+  class { selinux:
+    mode => 'enforcing',
+    type => 'targeted',
+  } ->
   class {'hdp::default':} ->
   class {'openshift::default':}
 }
 
 node 'osnode1.natucci.de' {
+  class { selinux:
+    mode => 'enforcing',
+    type => 'targeted',
+  } ->
   class {'hdp::default':} ->
   class {'openshift::default':}
 }
