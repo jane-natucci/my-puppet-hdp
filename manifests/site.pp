@@ -21,7 +21,7 @@ node 'node3.natucci.de' {
 
 node 'osmaster.natucci.de' {
   class { selinux:
-    mode => 'enforcing',
+    mode => 'permissive',
     type => 'targeted',
   } ->
   class {'hdp::default':} ->
@@ -30,7 +30,7 @@ node 'osmaster.natucci.de' {
 
 node 'osnode1.natucci.de' {
   class { selinux:
-    mode => 'enforcing',
+    mode => 'permissive',
     type => 'targeted',
   } ->
   class {'hdp::default':} ->
