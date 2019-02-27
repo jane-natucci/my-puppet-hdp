@@ -1,5 +1,5 @@
 class hdp::server {
-  $curl = '/usr/bin/curl -H 'X-Requested-By: ambari' -u admin:admin'
+  $curl = "/usr/bin/curl -H 'X-Requested-By: ambari' -u admin:admin"
   $api_url = 'https://localhost:${api_port}/api/v1/'
   $hostname = 'dns.natucci.de'
   $password = 'changeme'
