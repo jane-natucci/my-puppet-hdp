@@ -1,6 +1,6 @@
 {
   "name": "puppet-hdp",
-  "version": "0.1.4",
+  "version": "0.1.6",
   "author": "Eugen Prokhorenko",
   "summary": "Installs an HDP cluster.",
   "license": "Apache-2.0",
@@ -16,6 +16,10 @@
       "name": "maestrodev-wget",
       "version_requirement": "1.7.3"
 
+    },
+    {
+      "name": "puppet-selinux",
+      "version_requirement": "1.6.1"
     }
   ],
   "data_provider": null
