@@ -4,9 +4,8 @@ pipeline {
     stages {
         stage('Lint') {
             steps {
-                sh 'whoami'
-                sh 'ls -alh .'
-                sh 'pwd'
+                echo 'Checking syntax..'
+
                 sh 'puppet-lint manifests/'
             }
         }
@@ -14,13 +13,11 @@ pipeline {
         stage('Build') {
             steps {
                 echo 'Building..'
+
+                sh 'puppet module build .'
             }
         }
-        stage('Test') {
-            steps {
-                echo 'Testing..'
-            }
-        }
+
         stage('Deploy') {
             steps {
                 echo 'Deploying....'
