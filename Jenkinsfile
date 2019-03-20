@@ -14,7 +14,7 @@ pipeline {
             steps {
                 echo 'Building..'
 
-                sh 'puppet module build .'
+                sh '/opt/puppetlabs/bin/puppet module build .'
             }
         }
 
