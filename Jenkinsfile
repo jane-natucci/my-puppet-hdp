@@ -24,7 +24,7 @@ pipeline {
 
                 sh 'scp $(ls -t pkg/puppet-hdp-*.tar.gz | head -n 1) root@puppet:/tmp/'
 
-                sh 'ssh root@puppet puppet module install -f $(ls -t /tmp/puppet-hdp-*.tar.gz | head -n 1)'
+                sh 'ssh root@puppet \'puppet module install -f $(ls -t /tmp/puppet-hdp-*.tar.gz | head -n 1)\''
             }
         }
     }
