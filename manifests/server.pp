@@ -1,6 +1,6 @@
 class hdp::server {
   $curl = "/usr/bin/curl -H 'X-Requested-By: ambari' -u admin:admin"
-  $api_url = 'https://localhost:${api_port}/api/v1/'
+  $api_url = "https://localhost:${api_port}/api/v1/"
   $hostname = 'dns.natucci.de'
   $password = 'changeme'
 
@@ -19,7 +19,7 @@ class hdp::server {
     path    => '/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin',
     unless  => 'grep -irl postgresql.jar /etc/ambari-server/conf/ambari.properties'
   } -> exec { 'change default ambari port':
-    command => 'echo client.api.port=${api_port} >> /etc/ambari-server/conf/ambari.properties',
+    command => "echo client.api.port=${api_port} >> /etc/ambari-server/conf/ambari.properties",
     path    => '/usr/bin',
     unless  => 'grep client.api.port /etc/ambari-server/conf/ambari.properties'
   } -> exec { 'generate ambari ssl answers':
@@ -27,13 +27,13 @@ class hdp::server {
     path    => '/usr/bin',
     unless  => '[ -f /root/ambari_ssl_answers ]'
   } -> exec { 'generate ssl':
-    command => 'mkdir -p /root/ssl && cd /root/ssl && openssl genrsa -out ${hostname}.key 2048 && openssl req -new -key ${hostname}.key -out ${hostname}.csr < /root/ambari_ssl_answers && openssl x509 -req -days 365 -in ${hostname}.csr -signkey ${hostname}.key -out ${hostname}.crt',
+    command => "mkdir -p /root/ssl && cd /root/ssl && openssl genrsa -out ${hostname}.key 2048 && openssl req -new -key ${hostname}.key -out ${hostname}.csr < /root/ambari_ssl_answers && openssl x509 -req -days 365 -in ${hostname}.csr -signkey ${hostname}.key -out ${hostname}.crt",
     path    => '/usr/bin',
     unless  => '[ -d /root/ssl ]'
   } -> exec { 'enable ssl':
     command => "ambari-server setup-security --security-option=setup-https --api-ssl=true --api-ssl-port=${api_port} --import-cert-path=/root/ssl/${hostname}.crt --import-key-path=/root/ssl/${hostname}.key --pem-password=''",
     path    => '/usr/bin:/usr/sbin',
-    unless  => '[ ss -nltp | grep -i ${api_port} ]'
+    unless  => "[ ss -nltp | grep -i ${api_port} ]"
   } -> service { 'ambari-server.service':
     ensure => 'running',
   } ->
