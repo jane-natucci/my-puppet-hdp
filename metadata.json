@@ -1,12 +1,12 @@
 {
   "name": "puppet-hdp",
   "version": "0.1.6",
-  "author": "Eugen Prokhorenko",
+  "author": "Jane Natucci",
   "summary": "Installs an HDP cluster.",
   "license": "Apache-2.0",
-  "source": "https://github.com/eugen-prokhorenko/hdp",
-  "project_page": "https://github.com/eugen-prokhorenko/hdp",
-  "issues_url": "https://github.com/eugen-prokhorenko/hdp/issues",
+  "source": "https://github.com/jane-natucci/my-puppet-hdp",
+  "project_page": "https://github.com/jane-natucci/my-puppet-hdp",
+  "issues_url": "https://github.com/jane-natucci/my-puppet-hdp/issues",
   "dependencies": [
     {
       "name": "puppetlabs-stdlib",
